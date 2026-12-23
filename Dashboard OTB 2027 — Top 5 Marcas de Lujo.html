@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTB 2027 — Top 5 Marcas de Lujo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            matte: '#1A1A1A',
+            matteLight: '#2B2B2B',
+            gold: '#C5A059',
+            goldDark: '#A8843F',
+            goldSoft: '#FBF7EE',
+            bronze: '#8B6B38',
+            champagne: '#E0CBA0',
+            neutralBg: '#F7F7F7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F7F7F7;
+      color: #1A1A1A;
+    }
+
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E5E7EB;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #C5A059;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #C5A059;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F1F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      border-color: #1A1A1A;
+    }
+    .preset-btn.active {
+      background-color: #C5A059;
+      color: #FFFFFF;
+      border-color: #C5A059;
+    }
+    .toggle-pill.active {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOP HEADER -->
+  <header class="bg-matte text-white border-b-2 border-gold sticky top-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-7 bg-gold rounded-sm"></span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">OTB 2027 — Top 5 Marcas de Lujo</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-300 mt-1 pl-5">
+          Simulador Ejecutivo Interactivo &nbsp;|&nbsp; Bandas 3M–6M &nbsp;|&nbsp; Valores en MXN
+        </p>
+      </div>
+      <div class="flex items-center gap-2 pl-5 sm:pl-0">
+        <span class="text-xs uppercase tracking-wider text-gray-400 hidden md:inline">Gucci filtrado:</span>
+        <span class="text-[11px] font-medium bg-matteLight border border-gold/40 text-gold px-2.5 py-1 rounded-full">
+          BOLSAS · TENIS · CALZADO · ACCS
+        </span>
+        <button type="button" id="btn-editor-lock" class="text-[11px] font-semibold bg-white/10 hover:bg-gold hover:text-matte text-white px-2.5 py-1 rounded-full border border-white/20 transition-colors">
+          🔒 Modo Editor
+        </button>
+      </div>
+    </div>
+    <!-- BARRA DE MONEDA Y TIPO DE CAMBIO -->
+    <div class="bg-matteLight/90 border-t border-white/10">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-gray-400 uppercase tracking-wider text-[10px] font-semibold">Moneda Vista:</span>
+          <div class="inline-flex rounded-lg bg-matte p-0.5 border border-white/15">
+            <button type="button" data-curr="MXN" class="curr-btn active px-2.5 py-1 rounded-md font-bold text-[11px] bg-gold text-matte">MXN</button>
+            <button type="button" data-curr="EUR" class="curr-btn px-2.5 py-1 rounded-md font-semibold text-[11px] text-gray-300 hover:text-white">EUR</button>
+            <button type="button" data-curr="USD" class="curr-btn px-2.5 py-1 rounded-md font-semibold text-[11px] text-gray-300 hover:text-white">USD</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-1.5 text-gray-300">
+            <span class="text-[10px] uppercase tracking-wider text-gray-400">USD/MXN:</span>
+            <input id="fx-usd" type="number" step="0.01" value="20.20" class="w-16 bg-matte border border-white/20 rounded px-1.5 py-0.5 text-right text-gold font-semibold focus:outline-none focus:border-gold" />
+          </label>
+          <label class="flex items-center gap-1.5 text-gray-300">
+            <span class="text-[10px] uppercase tracking-wider text-gray-400">EUR/MXN:</span>
+            <input id="fx-eur" type="number" step="0.01" value="21.80" class="w-16 bg-matte border border-white/20 rounded px-1.5 py-0.5 text-right text-gold font-semibold focus:outline-none focus:border-gold" />
+          </label>
+          <button type="button" id="btn-fetch-fx" class="text-[11px] font-semibold bg-white/10 hover:bg-gold hover:text-matte text-white px-2.5 py-1 rounded-md border border-white/20 transition-colors">
+            Actualizar TC Hoy
+          </button>
+          <span id="fx-status" class="text-[10px] text-gray-400 hidden sm:inline">TC manual activo</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex flex-col lg:flex-row gap-6">
+
+      <!-- SIDEBAR: SIMULADOR DE CRECIMIENTO % -->
+      <aside class="w-full lg:w-[320px] xl:w-[340px] shrink-0">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 lg:sticky lg:top-[104px]">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-matte">Simulador de Crecimiento %</h2>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-goldSoft text-goldDark px-2 py-0.5 rounded-full border border-gold/30">
+              En Vivo
+            </span>
+          </div>
+          <p class="text-xs text-gray-500 mb-4 leading-relaxed">
+            Ajusta la tasa anual de crecimiento vs. 2026 para cada marca. Todos los gráficos, flujos y tallas se recalculan al instante.
+          </p>
+
+          <!-- PRESETS -->
+          <div class="mb-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">Escenarios Rápidos</div>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" data-preset="max" class="preset-btn active text-xs font-medium text-left px-3 py-2 rounded-xl border border-gray-200 hover:border-gold transition-colors flex items-center justify-between">
+                <span>Máxima Capacidad Histórica</span>
+                <span class="text-[10px] opacity-80">Base 24–26</span>
+              </button>
+              <button type="button" data-preset="mod" class="preset-btn text-xs font-medium text-left px-3 py-2 rounded-xl border border-gray-200 hover:border-gold transition-colors flex items-center justify-between bg-white text-matte">
+                <span>Moderado Gucci +30%</span>
+                <span class="text-[10px] opacity-70">Balanceado</span>
+              </button>
+              <button type="button" data-preset="cons" class="preset-btn text-xs font-medium text-left px-3 py-2 rounded-xl border border-gray-200 hover:border-gold transition-colors flex items-center justify-between bg-white text-matte">
+                <span>Conservador +15%</span>
+                <span class="text-[10px] opacity-70">Todas</span>
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-gray-100 my-4" />
+
+          <!-- SLIDERS -->
+          <div id="sliders-container" class="space-y-4"></div>
+
+          <hr class="border-gray-100 my-4" />
+
+          <!-- RULES -->
+          <div class="bg-neutralBg rounded-xl p-3 text-[11px] text-gray-600 leading-relaxed space-y-1">
+            <div class="font-semibold text-matte">Reglas de Cálculo OTB:</div>
+            <div>• <strong>Piso 3M:</strong> Stock mín. = demanda sig. 3 meses.</div>
+            <div>• <strong>Techo 6M:</strong> Stock máx. = demanda sig. 6 meses.</div>
+            <div>• <strong>Stock Inicial:</strong> Efectivo al 21 dic 2026 (Bueno=1, Regular=0.5, Malo=0).</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 min-w-0 space-y-6">
+
+        <!-- TOP KPI CARDS -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gold"></div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Presupuesto Total (MXN)</div>
+            <div id="kpi-budget" class="text-2xl xl:text-3xl font-bold text-matte mt-2 tracking-tight">$0</div>
+            <div class="text-xs text-gray-500 mt-1.5 flex items-center gap-1">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span>Costo promedio ponderado</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-matte"></div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Compra Total (Pzas)</div>
+            <div id="kpi-buy-units" class="text-2xl xl:text-3xl font-bold text-matte mt-2 tracking-tight">0</div>
+            <div id="kpi-buy-vs-dem" class="text-xs text-gray-500 mt-1.5">—</div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gold"></div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Demanda Proy. 2027</div>
+            <div id="kpi-demand" class="text-2xl xl:text-3xl font-bold text-matte mt-2 tracking-tight">0</div>
+            <div class="text-xs mt-1.5 flex items-center gap-1.5">
+              <span id="kpi-growth-badge" class="font-semibold px-2 py-0.5 rounded-full bg-goldSoft text-goldDark border border-gold/30">+0.0%</span>
+              <span class="text-gray-500">vs. 2026 (7,359)</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-matte"></div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Stock Final Dic</div>
+            <div id="kpi-stock-final" class="text-2xl xl:text-3xl font-bold text-matte mt-2 tracking-tight">0</div>
+            <div id="kpi-stock-flow" class="text-xs text-gray-500 mt-1.5">Inicial Ene: 4,134 pzas</div>
+          </div>
+        </section>
+
+        <!-- NAVIGATION TABS -->
+        <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl shadow-sm border border-gray-200">
+          <button type="button" data-tab="tab-resumen" class="tab-btn active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent whitespace-nowrap">
+            1. Resumen General
+          </button>
+          <button type="button" data-tab="tab-flujo" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-gray-600 hover:text-matte hover:bg-neutralBg whitespace-nowrap">
+            2. Flujo Mensual & Compra
+          </button>
+          <button type="button" data-tab="tab-subcategorias" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-gray-600 hover:text-matte hover:bg-neutralBg whitespace-nowrap">
+            3. Subcategorías
+          </button>
+          <button type="button" data-tab="tab-tiendas" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-gray-600 hover:text-matte hover:bg-neutralBg whitespace-nowrap">
+            4. Tiendas
+          </button>
+          <button type="button" data-tab="tab-tallas" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-gray-600 hover:text-matte hover:bg-neutralBg whitespace-nowrap">
+            5. Tallas (Calzado y Tenis)
+          </button>
+          <button type="button" data-tab="tab-compras" class="tab-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent text-gray-600 hover:text-matte hover:bg-neutralBg whitespace-nowrap">
+            6. Control de Compras (OTB)
+          </button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 1: RESUMEN GENERAL -->
+        <!-- ================================================================ -->
+        <section id="tab-resumen" class="tab-panel space-y-6">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-5 bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-matte">Proporción de Compra</h3>
+                  <p class="text-xs text-gray-500">Participación por marca en el total.</p>
+                </div>
+                <div class="inline-flex rounded-lg bg-neutralBg p-0.5 border border-gray-200">
+                  <button type="button" data-pie-unit="MXN" class="toggle-pill pie-unit-btn active text-xs font-semibold px-3 py-1 rounded-md">MXN</button>
+                  <button type="button" data-pie-unit="PZAS" class="toggle-pill pie-unit-btn text-xs font-semibold px-3 py-1 rounded-md text-gray-600">Pzas</button>
+                </div>
+              </div>
+              <div class="relative h-[280px] w-full">
+                <canvas id="sharePieChart"></canvas>
+              </div>
+            </div>
+
+            <div class="xl:col-span-7 bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-matte">Demanda Proyectada vs. Compra Sugerida</h3>
+                <p class="text-xs text-gray-500">Comparativa en piezas por marca para 2027.</p>
+              </div>
+              <div class="relative h-[280px] w-full">
+                <canvas id="demandVsBuyChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Resumen Ejecutivo por Marca</h3>
+              <p class="text-xs text-gray-500">Detalle de crecimiento, demanda, inversión y stock de cierre.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Marca</th>
+                    <th class="py-3 px-3 text-right font-semibold">Vta 2026</th>
+                    <th class="py-3 px-3 text-right font-semibold">Crec. %</th>
+                    <th class="py-3 px-3 text-right font-semibold">Dem. 2027</th>
+                    <th class="py-3 px-3 text-right font-semibold">Stock Ini.</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra Pzas</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra MXN</th>
+                    <th class="py-3 px-3 text-right font-semibold">% Presup.</th>
+                    <th class="py-3 px-4 text-right font-semibold">Stock Dic</th>
+                  </tr>
+                </thead>
+                <tbody id="brand-table-body" class="divide-y divide-gray-100"></tbody>
+                <tfoot id="brand-table-foot" class="bg-matte text-white font-semibold text-sm"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 2: FLUJO MENSUAL & COMPRA -->
+        <!-- ================================================================ -->
+        <section id="tab-flujo" class="tab-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+              <div>
+                <h3 id="flow-chart-title" class="text-base font-bold text-matte">Flujo Mensual del Stock — Consolidado Top 5</h3>
+                <p id="flow-chart-subtitle" class="text-xs text-gray-500">Stock Inicial, Stock Final proyectado, Piso 3M y Techo 6M.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-lg bg-neutralBg p-0.5 border border-gray-200">
+                  <button type="button" data-flow-mode="stock" class="toggle-pill flow-mode-btn active text-xs font-semibold px-3 py-1 rounded-md">Stock</button>
+                  <button type="button" data-flow-mode="demand" class="toggle-pill flow-mode-btn text-xs font-semibold px-3 py-1 rounded-md text-gray-600">Demanda</button>
+                </div>
+                <select id="flow-brand-select" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Consolidado Top 5</option>
+                  <option value="ON-RUNNING">ON-RUNNING</option>
+                  <option value="GOLDEN GOOSE">GOLDEN GOOSE</option>
+                  <option value="VEJA">VEJA</option>
+                  <option value="GUCCI">GUCCI</option>
+                  <option value="MARC JACOBS">MARC JACOBS</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-[300px] w-full">
+              <canvas id="stockDemandFlowChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-matte">Compra Sugerida Mensual por Marca (Barras Compuestas)</h3>
+                <p class="text-xs text-gray-500">Desglose apilado mes a mes de cuánto compra cada marca.</p>
+              </div>
+              <div class="inline-flex rounded-lg bg-neutralBg p-0.5 border border-gray-200">
+                <button type="button" data-stack-unit="MXN" class="toggle-pill stack-unit-btn active text-xs font-semibold px-3 py-1 rounded-md">MXN</button>
+                <button type="button" data-stack-unit="PZAS" class="toggle-pill stack-unit-btn text-xs font-semibold px-3 py-1 rounded-md text-gray-600">Pzas</button>
+              </div>
+            </div>
+            <div class="relative h-[300px] w-full">
+              <canvas id="stackedPurchaseChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Tabla de Flujo Mensual — <span id="monthly-table-brand-label" class="text-goldDark">Consolidado Top 5</span></h3>
+              <p class="text-xs text-gray-500">Saldo inicial, compra sugerida, descuento de venta proyectada y stock final.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Mes</th>
+                    <th class="py-3 px-3 text-right font-semibold">Stock Ini.</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra Pzas</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra MXN</th>
+                    <th class="py-3 px-3 text-right font-semibold">Demanda</th>
+                    <th class="py-3 px-3 text-right font-semibold">Stock Final</th>
+                    <th class="py-3 px-3 text-right font-semibold">Piso 3M</th>
+                    <th class="py-3 px-4 text-right font-semibold">Techo 6M</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-table-body" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 3: SUBCATEGORÍAS -->
+        <!-- ================================================================ -->
+        <section id="tab-subcategorias" class="tab-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-matte">Compra por Subcategoría</h3>
+                <p class="text-xs text-gray-500">Distribución apilada por marca. Filtra por marca o alterna entre MXN y Piezas.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="subcat-brand-filter" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Todas las Marcas</option>
+                  <option value="ON-RUNNING">ON-RUNNING</option>
+                  <option value="GOLDEN GOOSE">GOLDEN GOOSE</option>
+                  <option value="VEJA">VEJA</option>
+                  <option value="GUCCI">GUCCI</option>
+                  <option value="MARC JACOBS">MARC JACOBS</option>
+                </select>
+                <div class="inline-flex rounded-lg bg-neutralBg p-0.5 border border-gray-200">
+                  <button type="button" data-subcat-unit="MXN" class="toggle-pill subcat-unit-btn active text-xs font-semibold px-3 py-1 rounded-md">MXN</button>
+                  <button type="button" data-subcat-unit="PZAS" class="toggle-pill subcat-unit-btn text-xs font-semibold px-3 py-1 rounded-md text-gray-600">Pzas</button>
+                </div>
+              </div>
+            </div>
+            <div class="relative h-[300px] w-full">
+              <canvas id="subcatStackedChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Detalle de Compra por Marca y Subcategoría</h3>
+              <p class="text-xs text-gray-500">Gucci incluye Bolsas, Tenis, Calzado y ACCS; Marc Jacobs solo Bolsas (83%) y ACCS (17%).</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Marca</th>
+                    <th class="py-3 px-3 font-semibold">Subcategoría</th>
+                    <th class="py-3 px-3 text-right font-semibold">Demanda Proy.</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra Pzas</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra MXN</th>
+                    <th class="py-3 px-4 text-right font-semibold">% Particip.</th>
+                  </tr>
+                </thead>
+                <tbody id="subcat-table-body" class="divide-y divide-gray-100"></tbody>
+                <tfoot id="subcat-table-foot" class="bg-matte text-white font-semibold text-sm"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 4: TIENDAS -->
+        <!-- ================================================================ -->
+        <section id="tab-tiendas" class="tab-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-matte">Compra Sugerida por Tienda (Barras Compuestas)</h3>
+                <p class="text-xs text-gray-500">LO ALTAVISTA eliminada (redistribuida en LUXE OFF). Se excluye LO PUNTA NORTE para ON-RUNNING, VEJA y GOLDEN GOOSE.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="store-brand-filter" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Todas las Marcas</option>
+                  <option value="ON-RUNNING">ON-RUNNING</option>
+                  <option value="GOLDEN GOOSE">GOLDEN GOOSE</option>
+                  <option value="VEJA">VEJA</option>
+                  <option value="GUCCI">GUCCI</option>
+                  <option value="MARC JACOBS">MARC JACOBS</option>
+                </select>
+                <div class="inline-flex rounded-lg bg-neutralBg p-0.5 border border-gray-200">
+                  <button type="button" data-store-unit="MXN" class="toggle-pill store-unit-btn active text-xs font-semibold px-3 py-1 rounded-md">MXN</button>
+                  <button type="button" data-store-unit="PZAS" class="toggle-pill store-unit-btn text-xs font-semibold px-3 py-1 rounded-md text-gray-600">Pzas</button>
+                </div>
+              </div>
+            </div>
+            <div class="relative h-[320px] w-full">
+              <canvas id="storeStackedChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Resumen de Presupuesto por Tienda</h3>
+              <p class="text-xs text-gray-500">Distribución filtrada según presencia activa de stock en 2026.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Tienda</th>
+                    <th class="py-3 px-3 font-semibold">Cadena</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra Pzas</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra MXN</th>
+                    <th class="py-3 px-4 text-right font-semibold">% Particip.</th>
+                  </tr>
+                </thead>
+                <tbody id="store-table-body" class="divide-y divide-gray-100"></tbody>
+                <tfoot id="store-table-foot" class="bg-matte text-white font-semibold text-sm"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 5: TALLAS (CALZADO Y TENIS) -->
+        <!-- ================================================================ -->
+        <section id="tab-tallas" class="tab-panel hidden space-y-6">
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-matte">Curva de Tallas — Calzado y Tenis</h3>
+                <p id="size-system-subtitle" class="text-xs text-gray-500">
+                  Vista consolidada expresada en <strong>Centímetros / Talla Mexicana (CM / MX)</strong>. <em>Marc Jacobs no incluye Calzado ni Tenis.</em>
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="size-brand-filter" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Todas (Calzado/Tenis)</option>
+                  <option value="ON-RUNNING">ON-RUNNING (US)</option>
+                  <option value="GOLDEN GOOSE">GOLDEN GOOSE (EU)</option>
+                  <option value="VEJA">VEJA (EU)</option>
+                  <option value="GUCCI">GUCCI (UK)</option>
+                  <option value="MARC JACOBS">MARC JACOBS (Sin Calzado)</option>
+                </select>
+                <select id="size-dept-filter" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Todos los Deptos.</option>
+                  <option value="MEN">MEN</option>
+                  <option value="WOMEN">WOMEN</option>
+                  <option value="UNISEX">UNISEX</option>
+                  <option value="BOY">BOY</option>
+                  <option value="GIRL">GIRL</option>
+                </select>
+                <select id="size-subcat-filter" class="text-xs font-semibold bg-neutralBg border border-gray-300 text-matte rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold">
+                  <option value="ALL">Tenis + Calzado</option>
+                  <option value="TENIS">Solo TENIS</option>
+                  <option value="CALZADO">Solo CALZADO</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-3">
+              <span id="size-total-badge" class="inline-block text-xs font-bold bg-goldSoft text-goldDark border border-gold/30 px-3 py-1 rounded-full">0 pzas compra | $0</span>
+            </div>
+            <div class="relative h-[330px] w-full">
+              <canvas id="sizeCurveChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Detalle de Tallas: Demanda vs. Compra</h3>
+              <p class="text-xs text-gray-500">Equivalencia según el sistema original de la marca seleccionada (US / UK / EU) a CM / MX.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Talla (Orig. / CM / MX)</th>
+                    <th class="py-3 px-3 text-right font-semibold">% Curva</th>
+                    <th class="py-3 px-3 text-right font-semibold">Demanda Proy.</th>
+                    <th class="py-3 px-3 text-right font-semibold">Compra Sug.</th>
+                    <th class="py-3 px-3 text-right font-semibold">Diferencia</th>
+                    <th class="py-3 px-4 text-right font-semibold">Monto (MXN)</th>
+                  </tr>
+                </thead>
+                <tbody id="size-table-body" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- TAB 6: CONTROL DE COMPRAS (OTB DISPONIBLE VS. COMPROMETIDO) -->
+        <!-- ================================================================ -->
+        <section id="tab-compras" class="tab-panel hidden space-y-6">
+          <!-- KPIs de Control de Compras -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-matte"></div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">OTB Total Sugerido</div>
+              <div id="ctrl-otb-total" class="text-2xl font-bold text-matte mt-1.5">$0</div>
+              <div id="ctrl-otb-total-pzas" class="text-xs text-gray-500 mt-1">0 pzas</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gold"></div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Compra Registrada (Descontado)</div>
+              <div id="ctrl-otb-used" class="text-2xl font-bold text-goldDark mt-1.5">$0</div>
+              <div id="ctrl-otb-used-pct" class="text-xs text-gray-500 mt-1">0.0% del presupuesto · 0 pzas</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-600"></div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">OTB Disponible Restante</div>
+              <div id="ctrl-otb-rem" class="text-2xl font-bold text-emerald-700 mt-1.5">$0</div>
+              <div id="ctrl-otb-rem-status" class="text-xs text-gray-500 mt-1">Dentro de presupuesto</div>
+            </div>
+          </div>
+
+          <!-- Formulario de Registro + Plantilla CSV -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-matte">Registrar Orden de Compra Real</h3>
+                <p class="text-xs text-gray-500">Las compras en EUR o USD se convierten automáticamente a MXN con el tipo de cambio activo y se descuentan del OTB.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-dl-template" class="text-xs font-semibold bg-neutralBg hover:bg-goldSoft text-matte border border-gray-300 px-3 py-1.5 rounded-lg transition-colors">
+                  ↓ Descargar Plantilla CSV
+                </button>
+                <label class="text-xs font-semibold bg-matte hover:bg-matteLight text-white px-3 py-1.5 rounded-lg cursor-pointer transition-colors">
+                  ↑ Cargar CSV
+                  <input type="file" id="csv-upload" accept=".csv" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <form id="purchase-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Marca</label>
+                <select id="pf-brand" class="w-full text-xs font-semibold bg-neutralBg border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold">
+                  <option value="ON-RUNNING">ON-RUNNING</option>
+                  <option value="GOLDEN GOOSE">GOLDEN GOOSE</option>
+                  <option value="VEJA">VEJA</option>
+                  <option value="GUCCI">GUCCI</option>
+                  <option value="MARC JACOBS">MARC JACOBS</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Mes Entrega</label>
+                <select id="pf-month" class="w-full text-xs font-semibold bg-neutralBg border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold">
+                  <option>Ene</option><option>Feb</option><option>Mar</option><option>Abr</option>
+                  <option>May</option><option>Jun</option><option>Jul</option><option>Ago</option>
+                  <option>Sep</option><option>Oct</option><option>Nov</option><option>Dic</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Subcategoría</label>
+                <select id="pf-subcat" class="w-full text-xs font-semibold bg-neutralBg border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold">
+                  <option value="TENIS">TENIS</option>
+                  <option value="CALZADO">CALZADO</option>
+                  <option value="BOLSAS">BOLSAS</option>
+                  <option value="ACCS">ACCS</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Tienda</label>
+                <select id="pf-store" class="w-full text-xs font-semibold bg-neutralBg border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold">
+                  <option>LO PUNTA NORTE</option><option>LO FTW PUNTA NORTE</option>
+                  <option>LO PUEBLA</option><option>LO OQRO</option><option>LO RIVIERA</option>
+                  <option>JS SANTA FE</option><option>JS QUERETARO</option><option>JS RIVIERA</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Moneda Compra</label>
+                <select id="pf-curr" class="w-full text-xs font-semibold bg-neutralBg border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold">
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="MXN">MXN ($)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Monto (Moneda Orig.)</label>
+                <input id="pf-amount" type="number" step="0.01" min="0" required placeholder="Ej. 15000" class="w-full text-xs bg-white border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold uppercase text-gray-500 mb-1">Piezas (Uds)</label>
+                <input id="pf-units" type="number" min="1" required placeholder="Ej. 120" class="w-full text-xs bg-white border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-gold" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full bg-gold hover:bg-goldDark text-matte font-bold text-xs py-2 rounded-lg transition-colors shadow-sm">
+                  + Registrar Compra
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Saldo por Marca (OTB vs Comprometido vs Disponible) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100">
+              <h3 class="text-base font-bold text-matte">Estado del OTB por Marca</h3>
+              <p class="text-xs text-gray-500">Comparativo en vivo de cuánto presupuesto se ha descontado y cuánto queda disponible.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-3 px-4 font-semibold">Marca</th>
+                    <th class="py-3 px-3 text-right font-semibold">OTB Sugerido</th>
+                    <th class="py-3 px-3 text-right font-semibold">Descontado</th>
+                    <th class="py-3 px-3 text-right font-semibold">% Usado</th>
+                    <th class="py-3 px-4 text-right font-semibold">Disponible</th>
+                  </tr>
+                </thead>
+                <tbody id="ctrl-brand-body" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Historial de Compras Registradas -->
+          <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+              <h3 class="text-base font-bold text-matte">Órdenes de Compra Registradas</h3>
+              <button type="button" id="btn-clear-purchases" class="text-[11px] font-semibold text-red-600 hover:underline">Limpiar todo</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-neutralBg text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                  <tr>
+                    <th class="py-2.5 px-4 font-semibold">Marca</th>
+                    <th class="py-2.5 px-3 font-semibold">Mes</th>
+                    <th class="py-2.5 px-3 font-semibold">Subcat.</th>
+                    <th class="py-2.5 px-3 font-semibold">Tienda</th>
+                    <th class="py-2.5 px-3 text-right font-semibold">Orig.</th>
+                    <th class="py-2.5 px-3 text-right font-semibold">Equiv. MXN</th>
+                    <th class="py-2.5 px-3 text-right font-semibold">Pzas</th>
+                    <th class="py-2.5 px-4 text-center font-semibold">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="purchases-list-body" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+    <div>OTB 2027 — Planeación Comercial &nbsp;|&nbsp; Datos base 2024–2026 (sin IVA).</div>
+    <div>Dashboard ejecutivo interactivo con bandas 3M–6M y curva de tallas.</div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- SCRIPT PRINCIPAL -->
+  <!-- ======================================================================= -->
+  <script>
+    const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    const BRANDS_BASE = [
+      {
+        id: 'ON-RUNNING',
+        name: 'ON-RUNNING',
+        subtitle: 'Temporalidad global real (2025–2026)',
+        color: '#1A1A1A',
+        v2026: 1198,
+        defaultGrowth: 87.0,
+        stockIni: 211.0,
+        unitCost: 2035.39,
+        seas: [95, 61, 32, 164, 286, 241, 82, 79, 335, 220, 254, 391],
+        subcats: { BOLSAS: 0, TENIS: 1.00, CALZADO: 0, ACCS: 0, RTW: 0, SUNGLASSES: 0, PET: 0 }
+      },
+      {
+        id: 'GOLDEN GOOSE',
+        name: 'GOLDEN GOOSE',
+        subtitle: 'Motor comercial de volumen',
+        color: '#C5A059',
+        v2026: 1998,
+        defaultGrowth: 6.7,
+        stockIni: 1476.0,
+        unitCost: 5617.41,
+        seas: [147, 93, 125, 221, 178, 180, 166, 170, 127, 159, 271, 295],
+        subcats: { BOLSAS: 0.02, TENIS: 0.92, CALZADO: 0.05, ACCS: 0.01, RTW: 0, SUNGLASSES: 0, PET: 0 }
+      },
+      {
+        id: 'VEJA',
+        name: 'VEJA',
+        subtitle: 'Alta rotación y margen líder',
+        color: '#8B6B38',
+        v2026: 3044,
+        defaultGrowth: 8.4,
+        stockIni: 1852.5,
+        unitCost: 1735.69,
+        seas: [211, 107, 209, 299, 283, 205, 248, 330, 262, 252, 377, 516],
+        subcats: { BOLSAS: 0, TENIS: 0.98, CALZADO: 0.02, ACCS: 0, RTW: 0, SUNGLASSES: 0, PET: 0 }
+      },
+      {
+        id: 'GUCCI',
+        name: 'GUCCI',
+        subtitle: 'Bolsas, Tenis, Calzado, ACCS',
+        color: '#4B5563',
+        v2026: 913,
+        defaultGrowth: 124.9,
+        stockIni: 500.5,
+        unitCost: 10284.26,
+        seas: [146, 190, 268, 168, 167, 136, 122, 118, 150, 121, 170, 297],
+        subcats: { BOLSAS: 0.323, TENIS: 0.278, CALZADO: 0.241, ACCS: 0.158, RTW: 0, SUNGLASSES: 0, PET: 0 }
+      },
+      {
+        id: 'MARC JACOBS',
+        name: 'MARC JACOBS',
+        subtitle: 'Solo Bolsas y Accesorios',
+        color: '#E0CBA0',
+        v2026: 206,
+        defaultGrowth: 81.1,
+        stockIni: 93.5,
+        unitCost: 3255.09,
+        seas: [22, 15, 18, 25, 25, 52, 38, 37, 44, 14, 38, 45],
+        // Reclasificado: sin Calzado ni Tenis -> reasignado a Bolsas (83%) y ACCS (17%)
+        subcats: { BOLSAS: 0.83, TENIS: 0, CALZADO: 0, ACCS: 0.17, RTW: 0, SUNGLASSES: 0, PET: 0 }
+      }
+    ];
+
+    const SUBCAT_LIST = ['BOLSAS', 'TENIS', 'CALZADO', 'ACCS', 'RTW', 'SUNGLASSES', 'PET'];
+
+    // LO ALTAVISTA eliminada; su 17% se redistribuyó proporcionalmente entre las tiendas activas de LUXE OFF
+    const STORES = [
+      { name: 'LO PUNTA NORTE',     chain: 'LUXE OFF', share: 0.2649 },
+      { name: 'LO PUEBLA',          chain: 'LUXE OFF', share: 0.1640 },
+      { name: 'LO OQRO',            chain: 'LUXE OFF', share: 0.1766 },
+      { name: 'LO RIVIERA',         chain: 'LUXE OFF', share: 0.1262 },
+      { name: 'JS SANTA FE',        chain: "JOE'S",    share: 0.0800 },
+      { name: 'JS QUERETARO',       chain: "JOE'S",    share: 0.0500 },
+      { name: 'JS RIVIERA',         chain: "JOE'S",    share: 0.0500 },
+      { name: 'LO FTW PUNTA NORTE', chain: 'LUXE OFF', share: 0.0883 }
+    ];
+
+    // Matriz de participación específica por marca para eliminar sesgos globales.
+    // ON-RUNNING, VEJA y GOLDEN GOOSE concentran su mayor peso en LO FTW PUNTA NORTE
+    // y excluyen LO PUNTA NORTE (0%).
+    const BRAND_STORE_SHARES = {
+      'ON-RUNNING': {
+        'LO PUNTA NORTE':     0.00,
+        'LO FTW PUNTA NORTE': 0.34,
+        'LO OQRO':            0.20,
+        'LO PUEBLA':          0.18,
+        'LO RIVIERA':         0.13,
+        'JS SANTA FE':        0.07,
+        'JS QUERETARO':       0.04,
+        'JS RIVIERA':         0.04
+      },
+      'VEJA': {
+        'LO PUNTA NORTE':     0.00,
+        'LO FTW PUNTA NORTE': 0.32,
+        'LO OQRO':            0.20,
+        'LO PUEBLA':          0.18,
+        'LO RIVIERA':         0.14,
+        'JS SANTA FE':        0.07,
+        'JS QUERETARO':       0.05,
+        'JS RIVIERA':         0.04
+      },
+      'GOLDEN GOOSE': {
+        'LO PUNTA NORTE':     0.00,
+        'LO FTW PUNTA NORTE': 0.30,
+        'LO OQRO':            0.21,
+        'LO PUEBLA':          0.19,
+        'LO RIVIERA':         0.14,
+        'JS SANTA FE':        0.08,
+        'JS QUERETARO':       0.04,
+        'JS RIVIERA':         0.04
+      },
+      'GUCCI': {
+        'LO PUNTA NORTE':     0.28,
+        'LO FTW PUNTA NORTE': 0.06,
+        'LO OQRO':            0.19,
+        'LO PUEBLA':          0.17,
+        'LO RIVIERA':         0.13,
+        'JS SANTA FE':        0.08,
+        'JS QUERETARO':       0.05,
+        'JS RIVIERA':         0.04
+      },
+      'MARC JACOBS': {
+        'LO PUNTA NORTE':     0.27,
+        'LO FTW PUNTA NORTE': 0.05,
+        'LO OQRO':            0.19,
+        'LO PUEBLA':          0.18,
+        'LO RIVIERA':         0.13,
+        'JS SANTA FE':        0.08,
+        'JS QUERETARO':       0.05,
+        'JS RIVIERA':         0.05
+      }
+    };
+
+    function getBrandStoreShares(brandId) {
+      const specific = BRAND_STORE_SHARES[brandId];
+      if (specific) {
+        const total = Object.values(specific).reduce((a, b) => a + b, 0);
+        const normalized = {};
+        STORES.forEach(s => {
+          normalized[s.name] = total > 0 ? (specific[s.name] || 0) / total : 0;
+        });
+        return normalized;
+      }
+      const fallback = {};
+      STORES.forEach(s => { fallback[s.name] = s.share; });
+      return fallback;
+    }
+
+    // Sistemas de tallas específicos por marca con equivalencia realista a MX / CM
+    const BRAND_SIZE_LABELS = {
+      US: [
+        'US 6 / 24.0 CM (MX 24)', 'US 6.5 / 24.5 CM', 'US 7 / 25.0 CM (MX 25)', 'US 7.5 / 25.5 CM',
+        'US 8 / 26.0 CM (MX 26)', 'US 8.5 / 26.5 CM', 'US 9 / 27.0 CM (MX 27)', 'US 9.5 / 27.5 CM',
+        'US 10 / 28.0 CM (MX 28)', 'US 11 / 29.0 CM (MX 29)', 'US 12 / 30.0 CM (MX 30)'
+      ],
+      UK: [
+        'UK 4 / 23.0 CM (MX 23)', 'UK 4.5 / 23.5 CM', 'UK 5 / 24.0 CM (MX 24)', 'UK 5.5 / 24.5 CM',
+        'UK 6 / 25.0 CM (MX 25)', 'UK 6.5 / 25.5 CM', 'UK 7 / 26.0 CM (MX 26)', 'UK 8 / 27.0 CM (MX 27)',
+        'UK 9 / 28.0 CM (MX 28)', 'UK 10 / 29.0 CM (MX 29)', 'UK 11 / 30.0 CM (MX 30)'
+      ],
+      EU: [
+        'EU 35 / 22.0 CM (MX 22)', 'EU 36 / 23.0 CM (MX 23)', 'EU 37 / 23.5 CM', 'EU 38 / 24.5 CM',
+        'EU 39 / 25.0 CM (MX 25)', 'EU 40 / 26.0 CM (MX 26)', 'EU 41 / 26.5 CM', 'EU 42 / 27.5 CM',
+        'EU 43 / 28.0 CM (MX 28)', 'EU 44 / 29.0 CM (MX 29)', 'EU 45 / 30.0 CM (MX 30)'
+      ],
+      CM: [
+        '22.0 CM (MX 22)', '23.0 CM (MX 23)', '23.5 CM (MX 23.5)', '24.5 CM (MX 24.5)',
+        '25.0 CM (MX 25)', '26.0 CM (MX 26)', '26.5 CM (MX 26.5)', '27.0 CM (MX 27)',
+        '28.0 CM (MX 28)', '29.0 CM (MX 29)', '30.0 CM (MX 30)'
+      ]
+    };
+
+    const DEPT_SIZE_WEIGHTS = {
+      MEN:    [0.00, 0.00, 0.00, 0.02, 0.04, 0.12, 0.18, 0.24, 0.20, 0.13, 0.07],
+      WOMEN:  [0.08, 0.16, 0.24, 0.22, 0.16, 0.09, 0.05, 0.00, 0.00, 0.00, 0.00],
+      UNISEX: [0.03, 0.06, 0.10, 0.12, 0.14, 0.15, 0.13, 0.12, 0.08, 0.04, 0.03],
+      BOY:    [0.22, 0.28, 0.24, 0.16, 0.10, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      GIRL:   [0.25, 0.30, 0.25, 0.14, 0.06, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    };
+
+    const DEPT_SHARE_BY_FILTER = {
+      ALL:    1.00,
+      MEN:    0.38,
+      WOMEN:  0.42,
+      UNISEX: 0.12,
+      BOY:    0.04,
+      GIRL:   0.04
+    };
+
+    const PRESETS = {
+      max:  { 'ON-RUNNING': 87.0, 'GOLDEN GOOSE': 6.7, 'VEJA': 8.4, 'GUCCI': 124.9, 'MARC JACOBS': 81.1 },
+      mod:  { 'ON-RUNNING': 87.0, 'GOLDEN GOOSE': 6.7, 'VEJA': 8.4, 'GUCCI': 30.0,  'MARC JACOBS': 40.0 },
+      cons: { 'ON-RUNNING': 15.0, 'GOLDEN GOOSE': 15.0, 'VEJA': 15.0, 'GUCCI': 15.0, 'MARC JACOBS': 15.0 }
+    };
+
+    // Estado de la aplicación
+    const growthState = {};
+    BRANDS_BASE.forEach(b => { growthState[b.id] = b.defaultGrowth; });
+
+    const EDITOR_PIN = 'OTB2027'; // <-- Cambia aquí tu clave de editor
+    let isEditorMode = false;
+
+    let pieUnit = 'MXN';
+    let flowMode = 'stock';
+    let stackUnit = 'MXN';
+    let subcatUnit = 'MXN';
+    let storeUnit = 'MXN';
+    let viewCurrency = 'MXN';
+    let fxRates = { USD: 20.20, EUR: 21.80 };
+
+    let registeredPurchases = [];
+    try {
+      const saved = localStorage.getItem('otb_2027_purchases_v1');
+      if (saved) registeredPurchases = JSON.parse(saved);
+    } catch (e) {
+      registeredPurchases = [];
+    }
+
+    function savePurchases() {
+      try {
+        localStorage.setItem('otb_2027_purchases_v1', JSON.stringify(registeredPurchases));
+      } catch (e) {}
+    }
+
+    function toMXN(amount, curr) {
+      if (curr === 'USD') return amount * fxRates.USD;
+      if (curr === 'EUR') return amount * fxRates.EUR;
+      return amount;
+    }
+
+    function fromMXN(amountMXN, targetCurr = viewCurrency) {
+      if (targetCurr === 'USD') return amountMXN / fxRates.USD;
+      if (targetCurr === 'EUR') return amountMXN / fxRates.EUR;
+      return amountMXN;
+    }
+
+    // Instancias de Chart.js
+    const charts = {};
+
+    function formatMXN(valMXN) {
+      const converted = fromMXN(valMXN, viewCurrency);
+      const prefix = viewCurrency === 'EUR' ? '€' : '$';
+      return prefix + Math.round(converted).toLocaleString('es-MX') + (viewCurrency !== 'MXN' ? ` ${viewCurrency}` : '');
+    }
+
+    function formatNum(val, decimals = 0) {
+      return Number(val).toLocaleString('es-MX', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    // =========================================================================
+    // CÁLCULO DINÁMICO OTB 2027 (BANDA 3M–6M CIRCULAR)
+    // =========================================================================
+    function calculateOTB() {
+      const brandResults = BRANDS_BASE.map(b => {
+        const growthPct = growthState[b.id];
+        const sumSeas = b.seas.reduce((a, c) => a + c, 0);
+        const annualTarget = b.v2026 * (1 + growthPct / 100);
+        const dem = b.seas.map(val => annualTarget * (val / sumSeas));
+
+        const f3 = new Array(12).fill(0);
+        const f6 = new Array(12).fill(0);
+        for (let m = 0; m < 12; m++) {
+          f3[m] = dem[(m + 1) % 12] + dem[(m + 2) % 12] + dem[(m + 3) % 12];
+          let s6 = 0;
+          for (let k = 1; k <= 6; k++) s6 += dem[(m + k) % 12];
+          f6[m] = s6;
+        }
+
+        const begStock = new Array(12).fill(0);
+        const buy = new Array(12).fill(0);
+        const buyMXN = new Array(12).fill(0);
+        const endStock = new Array(12).fill(0);
+
+        for (let m = 0; m < 12; m++) {
+          begStock[m] = m === 0 ? b.stockIni : endStock[m - 1];
+          const stockSinCompra = begStock[m] - dem[m];
+          if (stockSinCompra < f3[m]) {
+            buy[m] = Math.min(f3[m] - stockSinCompra, f6[m] - stockSinCompra);
+          } else {
+            buy[m] = 0;
+          }
+          endStock[m] = begStock[m] + buy[m] - dem[m];
+          buyMXN[m] = buy[m] * b.unitCost;
+        }
+
+        const totalBuy = buy.reduce((a, c) => a + c, 0);
+        const totalBuyMXN = buyMXN.reduce((a, c) => a + c, 0);
+        const totalDem = dem.reduce((a, c) => a + c, 0);
+
+        return {
+          ...b,
+          growthPct,
+          dem,
+          f3,
+          f6,
+          begStock,
+          buy,
+          buyMXN,
+          endStock,
+          totalBuy,
+          totalBuyMXN,
+          totalDem,
+          finalStockDic: endStock[11]
+        };
+      });
+
+      const consolidated = {
+        begStock: new Array(12).fill(0),
+        dem: new Array(12).fill(0),
+        f3: new Array(12).fill(0),
+        f6: new Array(12).fill(0),
+        buy: new Array(12).fill(0),
+        buyMXN: new Array(12).fill(0),
+        endStock: new Array(12).fill(0),
+        totalV2026: 0,
+        totalDem: 0,
+        totalStockIni: 0,
+        totalBuy: 0,
+        totalBuyMXN: 0,
+        finalStockDic: 0
+      };
+
+      brandResults.forEach(br => {
+        consolidated.totalV2026 += br.v2026;
+        consolidated.totalDem += br.totalDem;
+        consolidated.totalStockIni += br.stockIni;
+        consolidated.totalBuy += br.totalBuy;
+        consolidated.totalBuyMXN += br.totalBuyMXN;
+        consolidated.finalStockDic += br.finalStockDic;
+        for (let m = 0; m < 12; m++) {
+          consolidated.begStock[m] += br.begStock[m];
+          consolidated.dem[m] += br.dem[m];
+          consolidated.f3[m] += br.f3[m];
+          consolidated.f6[m] += br.f6[m];
+          consolidated.buy[m] += br.buy[m];
+          consolidated.buyMXN[m] += br.buyMXN[m];
+          consolidated.endStock[m] += br.endStock[m];
+        }
+      });
+
+      consolidated.growthPct = ((consolidated.totalDem / consolidated.totalV2026) - 1) * 100;
+      return { brandResults, consolidated };
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE SLIDERS
+    // =========================================================================
+    function renderSliders() {
+      const container = document.getElementById('sliders-container');
+      container.innerHTML = BRANDS_BASE.map(b => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${b.color}"></span>
+                <span class="text-xs font-bold text-matte leading-tight">${b.name}</span>
+              </div>
+              <div class="text-[10px] text-gray-400 pl-4">${b.subtitle}</div>
+            </div>
+            <span id="val-${b.id}" class="text-xs font-bold text-goldDark bg-goldSoft border border-gold/30 px-2 py-0.5 rounded-md tabular-nums">
+              +${growthState[b.id].toFixed(1)}%
+            </span>
+          </div>
+          <input type="range" min="-20" max="150" step="0.5" value="${growthState[b.id]}" data-brand="${b.id}" id="slider-${b.id}" class="gold-slider" />
+          <div class="flex justify-between text-[9px] text-gray-400">
+            <span>-20%</span><span>0%</span><span>+75%</span><span>+150%</span>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('input[type="range"]').forEach(input => {
+        input.addEventListener('input', e => {
+          if (!isEditorMode) return;
+          const brandId = e.target.dataset.brand;
+          const val = parseFloat(e.target.value);
+          growthState[brandId] = val;
+          document.getElementById(`val-${brandId}`).textContent = `${val >= 0 ? '+' : ''}${val.toFixed(1)}%`;
+
+          document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.classList.remove('active');
+            btn.classList.add('bg-white', 'text-matte');
+          });
+          updateAll();
+        });
+      });
+      applyEditorLock();
+    }
+
+    function applyEditorLock() {
+      const btnLock = document.getElementById('btn-editor-lock');
+      if (btnLock) {
+        if (isEditorMode) {
+          btnLock.textContent = '🔓 Editor Activo';
+          btnLock.classList.add('bg-gold', 'text-matte', 'border-gold');
+          btnLock.classList.remove('bg-white/10', 'text-white', 'border-white/20');
+        } else {
+          btnLock.textContent = '🔒 Modo Editor';
+          btnLock.classList.remove('bg-gold', 'text-matte', 'border-gold');
+          btnLock.classList.add('bg-white/10', 'text-white', 'border-white/20');
+        }
+      }
+
+      // Bloquear o habilitar deslizadores de crecimiento y escenarios
+      document.querySelectorAll('input[type="range"].gold-slider').forEach(sl => {
+        sl.disabled = !isEditorMode;
+        sl.classList.toggle('opacity-50', !isEditorMode);
+        sl.classList.toggle('cursor-not-allowed', !isEditorMode);
+      });
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.disabled = !isEditorMode;
+        b.classList.toggle('opacity-60', !isEditorMode);
+        b.classList.toggle('cursor-not-allowed', !isEditorMode);
+      });
+
+      // Bloquear o habilitar formulario, carga CSV y borrado de compras
+      const pf = document.getElementById('purchase-form');
+      if (pf) {
+        pf.querySelectorAll('input, select, button').forEach(el => {
+          el.disabled = !isEditorMode;
+          el.classList.toggle('opacity-60', !isEditorMode);
+          el.classList.toggle('cursor-not-allowed', !isEditorMode);
+        });
+      }
+      const csvInput = document.getElementById('csv-upload');
+      if (csvInput) csvInput.disabled = !isEditorMode;
+      const clearBtn = document.getElementById('btn-clear-purchases');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !isEditorMode);
+      document.querySelectorAll('.btn-del-purchase').forEach(b => {
+        b.classList.toggle('hidden', !isEditorMode);
+      });
+    }
+
+    // =========================================================================
+    // ACTUALIZACIÓN GLOBAL
+    // =========================================================================
+    function updateAll() {
+      const { brandResults, consolidated } = calculateOTB();
+
+      // KPIs
+      document.getElementById('kpi-budget').textContent = formatMXN(consolidated.totalBuyMXN);
+      document.getElementById('kpi-buy-units').textContent = formatNum(Math.round(consolidated.totalBuy));
+      const buyRatio = consolidated.totalDem > 0 ? (consolidated.totalBuy / consolidated.totalDem) * 100 : 0;
+      document.getElementById('kpi-buy-vs-dem').textContent = `${buyRatio.toFixed(1)}% de la demanda anual`;
+
+      document.getElementById('kpi-demand').textContent = formatNum(Math.round(consolidated.totalDem));
+      document.getElementById('kpi-growth-badge').textContent = `${consolidated.growthPct >= 0 ? '+' : ''}${consolidated.growthPct.toFixed(1)}%`;
+      document.getElementById('kpi-stock-final').textContent = formatNum(Math.round(consolidated.finalStockDic));
+      document.getElementById('kpi-stock-flow').textContent = `Inicial Ene: ${formatNum(Math.round(consolidated.totalStockIni))} pzas`;
+
+      renderTab1(brandResults, consolidated);
+      renderTab2(brandResults, consolidated);
+      renderTab3Subcategories(brandResults);
+      renderTab4Stores(brandResults);
+      renderTab5Sizes(brandResults);
+      renderTab6Purchases(brandResults, consolidated);
+    }
+
+    // =========================================================================
+    // TAB 1: RESUMEN GENERAL
+    // =========================================================================
+    function renderTab1(brandResults, consolidated) {
+      const pieCanvas = document.getElementById('sharePieChart');
+      const dvbCanvas = document.getElementById('demandVsBuyChart');
+      const tbody = document.getElementById('brand-table-body');
+      const tfoot = document.getElementById('brand-table-foot');
+
+      // 1. Gráfico de Pastel / Dona: Proporción de Compra por Marca
+      const pieLabels = brandResults.map(br => br.name);
+      const pieColors = brandResults.map(br => br.color);
+      const pieData = brandResults.map(br => pieUnit === 'MXN' ? Math.round(br.totalBuyMXN) : Math.round(br.totalBuy));
+      const pieTotal = pieData.reduce((a, b) => a + b, 0);
+
+      if (pieCanvas) {
+        if (charts.sharePie) {
+          charts.sharePie.data.labels = pieLabels;
+          charts.sharePie.data.datasets[0].data = pieData;
+          charts.sharePie.data.datasets[0].backgroundColor = pieColors;
+          charts.sharePie.update('none');
+        } else {
+          charts.sharePie = new Chart(pieCanvas, {
+            type: 'doughnut',
+            data: {
+              labels: pieLabels,
+              datasets: [{
+                data: pieData,
+                backgroundColor: pieColors,
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+                tooltip: {
+                  backgroundColor: '#1A1A1A',
+                  titleColor: '#C5A059',
+                  callbacks: {
+                    label: ctx => {
+                      const val = ctx.parsed;
+                      const pct = pieTotal > 0 ? ((val / pieTotal) * 100).toFixed(1) : '0.0';
+                      return `${ctx.label}: ${pieUnit === 'MXN' ? formatMXN(val) : formatNum(val) + ' pzas'} (${pct}%)`;
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      // 2. Gráfico de Barras: Demanda Proyectada vs. Compra Sugerida
+      const dvbDem = brandResults.map(br => Math.round(br.totalDem));
+      const dvbBuy = brandResults.map(br => Math.round(br.totalBuy));
+
+      if (dvbCanvas) {
+        if (charts.demandVsBuy) {
+          charts.demandVsBuy.data.labels = pieLabels;
+          charts.demandVsBuy.data.datasets[0].data = dvbDem;
+          charts.demandVsBuy.data.datasets[1].data = dvbBuy;
+          charts.demandVsBuy.update('none');
+        } else {
+          charts.demandVsBuy = new Chart(dvbCanvas, {
+            type: 'bar',
+            data: {
+              labels: pieLabels,
+              datasets: [
+                { label: 'Demanda Proy. 2027 (Pzas)', data: dvbDem, backgroundColor: '#1A1A1A', borderRadius: 4 },
+                { label: 'Compra Sugerida (Pzas)',    data: dvbBuy, backgroundColor: '#C5A059', borderRadius: 4 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+                tooltip: {
+                  backgroundColor: '#1A1A1A',
+                  titleColor: '#C5A059',
+                  callbacks: { label: c => `${c.dataset.label}: ${formatNum(c.parsed.y)} pzas` }
+                }
+              },
+              scales: {
+                y: { beginAtZero: true, grid: { color: '#F0F0F0' } },
+                x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10, weight: 'bold' } } }
+              }
+            }
+          });
+        }
+      }
+
+      // 3. Tabla Resumen Ejecutivo por Marca
+      if (tbody) {
+        tbody.innerHTML = brandResults.map(br => {
+          const shareMXN = consolidated.totalBuyMXN > 0 ? (br.totalBuyMXN / consolidated.totalBuyMXN) * 100 : 0;
+          return `
+            <tr class="hover:bg-goldSoft/40 transition-colors">
+              <td class="py-2.5 px-4 font-semibold text-matte whitespace-nowrap">
+                <span class="inline-block w-2 h-2 rounded-full mr-2" style="background:${br.color}"></span>${br.name}
+              </td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-gray-600">${formatNum(br.v2026)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-goldDark">${br.growthPct >= 0 ? '+' : ''}${br.growthPct.toFixed(1)}%</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-matte">${formatNum(Math.round(br.totalDem))}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-gray-600">${formatNum(br.stockIni, 1)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-matte">${formatNum(Math.round(br.totalBuy))}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-bold text-matte">${formatMXN(br.totalBuyMXN)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-medium text-goldDark">${shareMXN.toFixed(1)}%</td>
+              <td class="py-2.5 px-4 text-right tabular-nums font-semibold text-matte">${formatNum(br.finalStockDic, 1)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3 px-4 uppercase tracking-wider text-xs text-gold">Total Top 5</td>
+            <td class="py-3 px-3 text-right tabular-nums">${formatNum(consolidated.totalV2026)}</td>
+            <td class="py-3 px-3 text-right tabular-nums text-gold">${consolidated.growthPct >= 0 ? '+' : ''}${consolidated.growthPct.toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right tabular-nums">${formatNum(Math.round(consolidated.totalDem))}</td>
+            <td class="py-3 px-3 text-right tabular-nums">${formatNum(consolidated.totalStockIni, 1)}</td>
+            <td class="py-3 px-3 text-right tabular-nums">${formatNum(Math.round(consolidated.totalBuy))}</td>
+            <td class="py-3 px-3 text-right tabular-nums text-gold">${formatMXN(consolidated.totalBuyMXN)}</td>
+            <td class="py-3 px-3 text-right tabular-nums">100.0%</td>
+            <td class="py-3 px-4 text-right tabular-nums">${formatNum(consolidated.finalStockDic, 1)}</td>
+          </tr>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // TAB 6: CONTROL DE COMPRAS (OTB DISPONIBLE VS. COMPROMETIDO)
+    // =========================================================================
+    function renderTab6Purchases(brandResults, consolidated) {
+      const totalOTBMXN = consolidated.totalBuyMXN;
+      const totalOTBPzas = consolidated.totalBuy;
+
+      let usedMXN = 0;
+      let usedPzas = 0;
+      const usedByBrand = {};
+      registeredPurchases.forEach(p => {
+        const m = toMXN(Number(p.amount) || 0, p.currency);
+        usedMXN += m;
+        usedPzas += Number(p.units) || 0;
+        usedByBrand[p.brand] = (usedByBrand[p.brand] || 0) + m;
+      });
+
+      const remMXN = totalOTBMXN - usedMXN;
+      const usedPct = totalOTBMXN > 0 ? (usedMXN / totalOTBMXN) * 100 : 0;
+
+      document.getElementById('ctrl-otb-total').textContent = formatMXN(totalOTBMXN);
+      document.getElementById('ctrl-otb-total-pzas').textContent = `${formatNum(Math.round(totalOTBPzas))} pzas`;
+      document.getElementById('ctrl-otb-used').textContent = formatMXN(usedMXN);
+      document.getElementById('ctrl-otb-used-pct').textContent = `${usedPct.toFixed(1)}% del presupuesto · ${formatNum(Math.round(usedPzas))} pzas`;
+
+      const remEl = document.getElementById('ctrl-otb-rem');
+      const remStEl = document.getElementById('ctrl-otb-rem-status');
+      remEl.textContent = formatMXN(remMXN);
+      if (remMXN < 0) {
+        remEl.classList.remove('text-emerald-700');
+        remEl.classList.add('text-red-600');
+        remStEl.textContent = '¡Alerta! Presupuesto excedido';
+      } else {
+        remEl.classList.add('text-emerald-700');
+        remEl.classList.remove('text-red-600');
+        remStEl.textContent = 'Dentro de presupuesto';
+      }
+
+      document.getElementById('ctrl-brand-body').innerHTML = brandResults.map(br => {
+        const used = usedByBrand[br.id] || 0;
+        const rem = br.totalBuyMXN - used;
+        const pct = br.totalBuyMXN > 0 ? (used / br.totalBuyMXN) * 100 : 0;
+        return `
+          <tr class="hover:bg-goldSoft/40 transition-colors">
+            <td class="py-2.5 px-4 font-semibold text-matte"><span class="inline-block w-2 h-2 rounded-full mr-2" style="background:${br.color}"></span>${br.name}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${formatMXN(br.totalBuyMXN)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-goldDark">${formatMXN(used)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-xs">${pct.toFixed(1)}%</td>
+            <td class="py-2.5 px-4 text-right tabular-nums font-bold ${rem < 0 ? 'text-red-600' : 'text-emerald-700'}">${formatMXN(rem)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const listBody = document.getElementById('purchases-list-body');
+      if (registeredPurchases.length === 0) {
+        listBody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-xs text-gray-400">Aún no hay órdenes de compra registradas. Usa el formulario superior o carga un CSV.</td></tr>`;
+      } else {
+        listBody.innerHTML = registeredPurchases.map((p, idx) => {
+          const eqMXN = toMXN(Number(p.amount) || 0, p.currency);
+          return `
+            <tr class="hover:bg-goldSoft/40 transition-colors">
+              <td class="py-2 px-4 font-semibold text-matte text-xs">${p.brand}</td>
+              <td class="py-2 px-3 text-xs">${p.month}</td>
+              <td class="py-2 px-3 text-xs">${p.subcat}</td>
+              <td class="py-2 px-3 text-xs">${p.store}</td>
+              <td class="py-2 px-3 text-right tabular-nums text-xs">${Number(p.amount).toLocaleString('es-MX')} ${p.currency}</td>
+              <td class="py-2 px-3 text-right tabular-nums font-semibold text-xs text-matte">${formatMXN(eqMXN)}</td>
+              <td class="py-2 px-3 text-right tabular-nums text-xs">${formatNum(p.units)}</td>
+              <td class="py-2 px-4 text-center">
+                <button type="button" data-del-idx="${idx}" class="btn-del-purchase text-xs text-red-600 hover:underline font-semibold">Quitar</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        listBody.querySelectorAll('.btn-del-purchase').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!isEditorMode) return;
+            registeredPurchases.splice(Number(btn.dataset.delIdx), 1);
+            savePurchases();
+            updateAll();
+          });
+        });
+      }
+      applyEditorLock();
+    }
+
+    // =========================================================================
+    // TAB 2: FLUJO MENSUAL & COMPRA COMPUESTA
+    // =========================================================================
+    function renderTab2(brandResults, consolidated) {
+      const selectedId = document.getElementById('flow-brand-select').value;
+      const obj = selectedId === 'ALL' ? consolidated : brandResults.find(b => b.id === selectedId);
+      const label = selectedId === 'ALL' ? 'Consolidado Top 5' : obj.name;
+
+      document.getElementById('monthly-table-brand-label').textContent = label;
+
+      // Chart 1: Toggle Stock vs Demanda
+      if (charts.flow) charts.flow.destroy();
+
+      if (flowMode === 'stock') {
+        document.getElementById('flow-chart-title').textContent = `Flujo Mensual del Stock — ${label}`;
+        document.getElementById('flow-chart-subtitle').textContent = 'Stock Inicial, Stock Final proyectado, Piso 3M y Techo 6M.';
+        charts.flow = new Chart(document.getElementById('stockDemandFlowChart'), {
+          type: 'line',
+          data: {
+            labels: MONTHS,
+            datasets: [
+              { label: 'Stock Final (pzas)',   data: obj.endStock.map(Math.round), borderColor: '#1A1A1A', backgroundColor: 'rgba(26,26,26,0.06)', borderWidth: 3, tension: 0.3, fill: true, showLine: true, pointBackgroundColor: '#C5A059', pointBorderColor: '#1A1A1A', pointBorderWidth: 1.5, pointRadius: 5, pointHoverRadius: 7 },
+              { label: 'Stock Inicial (pzas)', data: obj.begStock.map(Math.round), borderColor: '#8B6B38', borderWidth: 1.8, borderDash: [3, 3], tension: 0.3, showLine: true, pointBackgroundColor: '#8B6B38', pointRadius: 3.5, pointHoverRadius: 6 },
+              { label: 'Piso 3M (pzas)',       data: obj.f3.map(Math.round),       borderColor: '#C5A059', borderWidth: 2, borderDash: [6, 4], tension: 0.3, showLine: true, pointRadius: 0 },
+              { label: 'Techo 6M (pzas)',      data: obj.f6.map(Math.round),       borderColor: '#9CA3AF', borderWidth: 2, borderDash: [4, 4], tension: 0.3, showLine: true, pointRadius: 0 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, usePointStyle: true, font: { family: 'Inter', size: 11 } } },
+              tooltip: { backgroundColor: '#1A1A1A', titleColor: '#C5A059', callbacks: { label: c => `${c.dataset.label}: ${formatNum(c.parsed.y)} pzas` } }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F0F0F0' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      } else {
+        document.getElementById('flow-chart-title').textContent = `Flujo de la Demanda Proyectada — ${label}`;
+        document.getElementById('flow-chart-subtitle').textContent = 'Venta proyectada mes a mes (estacionalidad escalada en puntos y línea).';
+        charts.flow = new Chart(document.getElementById('stockDemandFlowChart'), {
+          type: 'line',
+          data: {
+            labels: MONTHS,
+            datasets: [
+              {
+                label: 'Demanda Proyectada (pzas)',
+                data: obj.dem.map(Math.round),
+                borderColor: '#1A1A1A',
+                backgroundColor: 'rgba(197,160,89,0.12)',
+                borderWidth: 3,
+                tension: 0.3,
+                fill: true,
+                showLine: true,
+                pointBackgroundColor: '#C5A059',
+                pointBorderColor: '#1A1A1A',
+                pointBorderWidth: 1.5,
+                pointRadius: 5,
+                pointHoverRadius: 7
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, usePointStyle: true, font: { family: 'Inter', size: 11 } } },
+              tooltip: { backgroundColor: '#1A1A1A', titleColor: '#C5A059', callbacks: { label: c => `${c.dataset.label}: ${formatNum(c.parsed.y)} pzas` } }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F0F0F0' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // Chart 2: Stacked Bar Chart Compra Sugerida por Marca
+      const stackDatasets = brandResults.map(br => ({
+        label: br.name,
+        backgroundColor: br.color,
+        data: MONTHS.map((_, m) => stackUnit === 'MXN' ? Math.round(br.buyMXN[m]) : Math.round(br.buy[m])),
+        borderRadius: 2
+      }));
+
+      if (charts.stackedBuy) {
+        charts.stackedBuy.data.datasets = stackDatasets;
+        charts.stackedBuy.options.scales.y.ticks.callback = val => stackUnit === 'MXN' ? '$' + (val / 1e6).toFixed(1) + 'M' : formatNum(val);
+        charts.stackedBuy.update('none');
+      } else {
+        charts.stackedBuy = new Chart(document.getElementById('stackedPurchaseChart'), {
+          type: 'bar',
+          data: { labels: MONTHS, datasets: stackDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: {
+                backgroundColor: '#1A1A1A',
+                titleColor: '#C5A059',
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${stackUnit === 'MXN' ? formatMXN(ctx.parsed.y) : formatNum(ctx.parsed.y) + ' pzas'}`
+                }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                grid: { color: '#F0F0F0' },
+                ticks: { callback: val => stackUnit === 'MXN' ? '$' + (val / 1e6).toFixed(1) + 'M' : formatNum(val) }
+              }
+            }
+          }
+        });
+      }
+
+      // Monthly Table
+      document.getElementById('monthly-table-body').innerHTML = MONTHS.map((mName, m) => `
+        <tr class="hover:bg-goldSoft/40 transition-colors">
+          <td class="py-2.5 px-4 font-bold text-matte">${mName}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-gray-600">${formatNum(Math.round(obj.begStock[m]))}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-goldDark">${formatNum(Math.round(obj.buy[m]))}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-matte">${formatMXN(obj.buyMXN[m])}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-gray-700">${formatNum(Math.round(obj.dem[m]))}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums font-bold text-matte">${formatNum(Math.round(obj.endStock[m]))}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-gray-500">${formatNum(Math.round(obj.f3[m]))}</td>
+          <td class="py-2.5 px-4 text-right tabular-nums text-gray-500">${formatNum(Math.round(obj.f6[m]))}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 3: SUBCATEGORÍAS (SEPARADO)
+    // =========================================================================
+    function renderTab3Subcategories(brandResults) {
+      const subBrandFilter = document.getElementById('subcat-brand-filter').value;
+      const filteredBrands = subBrandFilter === 'ALL' ? brandResults : brandResults.filter(b => b.id === subBrandFilter);
+
+      const subDatasets = filteredBrands.map(br => ({
+        label: br.name,
+        backgroundColor: br.color,
+        data: SUBCAT_LIST.map(sub => {
+          const val = (subcatUnit === 'MXN' ? br.totalBuyMXN : br.totalBuy) * (br.subcats[sub] || 0);
+          return Math.round(val);
+        }),
+        borderRadius: 2
+      }));
+
+      if (charts.subcat) {
+        charts.subcat.data.datasets = subDatasets;
+        charts.subcat.options.scales.y.ticks.callback = v => subcatUnit === 'MXN' ? '$' + (v / 1e6).toFixed(1) + 'M' : formatNum(v);
+        charts.subcat.update('none');
+      } else {
+        charts.subcat = new Chart(document.getElementById('subcatStackedChart'), {
+          type: 'bar',
+          data: { labels: SUBCAT_LIST, datasets: subDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: {
+                backgroundColor: '#1A1A1A',
+                titleColor: '#C5A059',
+                callbacks: { label: c => `${c.dataset.label}: ${subcatUnit === 'MXN' ? formatMXN(c.parsed.y) : formatNum(c.parsed.y) + ' pzas'}` }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                grid: { color: '#F0F0F0' },
+                ticks: { callback: v => subcatUnit === 'MXN' ? '$' + (v / 1e6).toFixed(1) + 'M' : formatNum(v) }
+              }
+            }
+          }
+        });
+      }
+
+      // Tabla ejecutiva por Subcategoría y Marca
+      let totalDem = 0;
+      let totalBuy = 0;
+      let totalBuyMXN = 0;
+      const rows = [];
+
+      filteredBrands.forEach(br => {
+        SUBCAT_LIST.forEach(sub => {
+          const w = br.subcats[sub] || 0;
+          if (w > 0) {
+            const d = br.totalDem * w;
+            const u = br.totalBuy * w;
+            const m = br.totalBuyMXN * w;
+            totalDem += d;
+            totalBuy += u;
+            totalBuyMXN += m;
+            rows.push({ brand: br.name, color: br.color, sub, d, u, m });
+          }
+        });
+      });
+
+      const denom = subcatUnit === 'MXN' ? totalBuyMXN : totalBuy;
+      document.getElementById('subcat-table-body').innerHTML = rows.map(r => {
+        const share = denom > 0 ? ((subcatUnit === 'MXN' ? r.m : r.u) / denom) * 100 : 0;
+        return `
+          <tr class="hover:bg-goldSoft/40 transition-colors">
+            <td class="py-2.5 px-4 font-semibold text-matte whitespace-nowrap">
+              <span class="inline-block w-2 h-2 rounded-full mr-2" style="background:${r.color}"></span>${r.brand}
+            </td>
+            <td class="py-2.5 px-3 font-medium text-gray-700">${r.sub}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-gray-700">${formatNum(Math.round(r.d))}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold text-matte">${formatNum(Math.round(r.u))}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-bold text-matte">${formatMXN(r.m)}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums font-medium text-goldDark">${share.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('subcat-table-foot').innerHTML = `
+        <tr>
+          <td class="py-3 px-4 uppercase tracking-wider text-xs text-gold" colspan="2">Total Filtrado</td>
+          <td class="py-3 px-3 text-right tabular-nums">${formatNum(Math.round(totalDem))}</td>
+          <td class="py-3 px-3 text-right tabular-nums">${formatNum(Math.round(totalBuy))}</td>
+          <td class="py-3 px-3 text-right tabular-nums text-gold">${formatMXN(totalBuyMXN)}</td>
+          <td class="py-3 px-4 text-right tabular-nums">100.0%</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: TIENDAS (BARRAS COMPUESTAS + EXCLUSIÓN LO PUNTA NORTE)
+    // =========================================================================
+    function renderTab4Stores(brandResults) {
+      const stBrand = document.getElementById('store-brand-filter').value;
+      const targetBrands = stBrand === 'ALL' ? brandResults : brandResults.filter(b => b.id === stBrand);
+
+      const storeLabels = STORES.map(s => s.name);
+      const storeDatasets = targetBrands.map(br => {
+        const shares = getBrandStoreShares(br.id);
+        return {
+          label: br.name,
+          backgroundColor: br.color,
+          data: STORES.map(s => {
+            const val = (storeUnit === 'MXN' ? br.totalBuyMXN : br.totalBuy) * (shares[s.name] || 0);
+            return Math.round(val);
+          }),
+          borderRadius: 2
+        };
+      });
+
+      if (charts.storeStacked) {
+        charts.storeStacked.data.datasets = storeDatasets;
+        charts.storeStacked.options.scales.y.ticks.callback = v => storeUnit === 'MXN' ? '$' + (v / 1e6).toFixed(1) + 'M' : formatNum(v);
+        charts.storeStacked.update('none');
+      } else {
+        charts.storeStacked = new Chart(document.getElementById('storeStackedChart'), {
+          type: 'bar',
+          data: { labels: storeLabels, datasets: storeDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: {
+                backgroundColor: '#1A1A1A',
+                titleColor: '#C5A059',
+                callbacks: { label: c => `${c.dataset.label}: ${storeUnit === 'MXN' ? formatMXN(c.parsed.y) : formatNum(c.parsed.y) + ' pzas'}` }
+              }
+            },
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Inter', size: 10, weight: 'bold' } } },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                grid: { color: '#F0F0F0' },
+                ticks: { callback: v => storeUnit === 'MXN' ? '$' + (v / 1e6).toFixed(1) + 'M' : formatNum(v) }
+              }
+            }
+          }
+        });
+      }
+
+      // Tabla de Tiendas respetando exclusiones de stock 2026
+      let grandUnits = 0;
+      let grandMXN = 0;
+      const storeTotals = STORES.map(s => {
+        let u = 0;
+        let m = 0;
+        targetBrands.forEach(br => {
+          const shares = getBrandStoreShares(br.id);
+          const sw = shares[s.name] || 0;
+          u += br.totalBuy * sw;
+          m += br.totalBuyMXN * sw;
+        });
+        grandUnits += u;
+        grandMXN += m;
+        return { ...s, u, m };
+      });
+
+      document.getElementById('store-table-body').innerHTML = storeTotals.map(s => {
+        const badge = s.chain === 'LUXE OFF' ? 'bg-matte text-white' : 'bg-goldSoft text-goldDark border border-gold/40';
+        const pct = (storeUnit === 'MXN' ? grandMXN : grandUnits) > 0
+          ? ((storeUnit === 'MXN' ? s.m : s.u) / (storeUnit === 'MXN' ? grandMXN : grandUnits)) * 100
+          : 0;
+        return `
+          <tr class="hover:bg-goldSoft/40 transition-colors">
+            <td class="py-2.5 px-4 font-semibold text-matte text-xs whitespace-nowrap">${s.name}</td>
+            <td class="py-2.5 px-3"><span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${badge}">${s.chain}</span></td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-xs font-medium">${formatNum(Math.round(s.u))}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-bold text-xs text-matte">${formatMXN(s.m)}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums text-xs font-semibold text-goldDark">${pct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('store-table-foot').innerHTML = `
+        <tr>
+          <td class="py-3 px-4 uppercase tracking-wider text-xs text-gold" colspan="2">Total Tiendas</td>
+          <td class="py-3 px-3 text-right tabular-nums">${formatNum(Math.round(grandUnits))}</td>
+          <td class="py-3 px-3 text-right tabular-nums text-gold">${formatMXN(grandMXN)}</td>
+          <td class="py-3 px-4 text-right tabular-nums">100.0%</td>
+        </tr>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: TALLAS CALZADO Y TENIS (US / UK / EU + EQUIVALENCIA MX / CM)
+    // =========================================================================
+    function renderTab5Sizes(brandResults) {
+      const fBrand = document.getElementById('size-brand-filter').value;
+      const fDept = document.getElementById('size-dept-filter').value;
+      const fSub = document.getElementById('size-subcat-filter').value;
+
+      let activeLabels = BRAND_SIZE_LABELS.CM;
+      let sysNote = 'Vista consolidada expresada en <strong>Centímetros / Talla Mexicana (CM / MX)</strong>. <em>Marc Jacobs no incluye Calzado ni Tenis.</em>';
+      if (fBrand === 'ON-RUNNING') {
+        activeLabels = BRAND_SIZE_LABELS.US;
+        sysNote = 'Sistema original de <strong>ON-RUNNING: US</strong> con equivalencia directa a <strong>CM / MX</strong>.';
+      } else if (fBrand === 'GUCCI') {
+        activeLabels = BRAND_SIZE_LABELS.UK;
+        sysNote = 'Sistema original de <strong>GUCCI: UK</strong> con equivalencia directa a <strong>CM / MX</strong>.';
+      } else if (fBrand === 'GOLDEN GOOSE' || fBrand === 'VEJA') {
+        activeLabels = BRAND_SIZE_LABELS.EU;
+        sysNote = `Sistema original de <strong>${fBrand}: EU</strong> con equivalencia directa a <strong>CM / MX</strong>.`;
+      } else if (fBrand === 'MARC JACOBS') {
+        activeLabels = BRAND_SIZE_LABELS.CM;
+        sysNote = '<strong>MARC JACOBS</strong> no maneja Calzado ni Tenis; su presupuesto se asigna 100% a <strong>Bolsas (83%)</strong> y <strong>ACCS (17%)</strong>.';
+      }
+      document.getElementById('size-system-subtitle').innerHTML = sysNote;
+
+      const selectedBrands = fBrand === 'ALL' ? brandResults : brandResults.filter(b => b.id === fBrand);
+      const deptFactor = DEPT_SHARE_BY_FILTER[fDept] || 1;
+      const curve = fDept === 'ALL' ? DEPT_SIZE_WEIGHTS.UNISEX : DEPT_SIZE_WEIGHTS[fDept];
+
+      let footDem = 0;
+      let footBuy = 0;
+      let footBuyMXN = 0;
+
+      selectedBrands.forEach(br => {
+        const subWeight = fSub === 'ALL' ? ((br.subcats.TENIS || 0) + (br.subcats.CALZADO || 0)) : (br.subcats[fSub] || 0);
+        footDem += br.totalDem * subWeight * deptFactor;
+        footBuy += br.totalBuy * subWeight * deptFactor;
+        footBuyMXN += br.totalBuyMXN * subWeight * deptFactor;
+      });
+
+      const demBySize = curve.map(w => Math.round(footDem * w));
+      const buyBySize = curve.map(w => Math.round(footBuy * w));
+      const mxnBySize = curve.map(w => footBuyMXN * w);
+
+      document.getElementById('size-total-badge').textContent = `${formatNum(Math.round(footBuy))} pzas compra | ${formatMXN(footBuyMXN)}`;
+
+      if (charts.size) {
+        charts.size.data.labels = activeLabels;
+        charts.size.data.datasets[0].data = demBySize;
+        charts.size.data.datasets[1].data = buyBySize;
+        charts.size.update('none');
+      } else {
+        charts.size = new Chart(document.getElementById('sizeCurveChart'), {
+          type: 'bar',
+          data: {
+            labels: activeLabels,
+            datasets: [
+              { label: 'Demanda Proyectada (Pzas)', data: demBySize, backgroundColor: '#1A1A1A', borderRadius: 4 },
+              { label: 'Compra Sugerida (Pzas)',    data: buyBySize, backgroundColor: '#C5A059', borderRadius: 4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } },
+              tooltip: {
+                backgroundColor: '#1A1A1A',
+                titleColor: '#C5A059',
+                callbacks: { label: c => `${c.dataset.label}: ${formatNum(c.parsed.y)} pzas` }
+              }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F0F0F0' } },
+              x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10, weight: 'bold' } } }
+            }
+          }
+        });
+      }
+
+      document.getElementById('size-table-body').innerHTML = activeLabels.map((sz, i) => {
+        const diff = buyBySize[i] - demBySize[i];
+        const diffClass = diff >= 0 ? 'text-emerald-700' : 'text-amber-700';
+        return `
+          <tr class="hover:bg-goldSoft/40 transition-colors">
+            <td class="py-2.5 px-4 font-semibold text-matte">${sz}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-gray-600">${(curve[i] * 100).toFixed(1)}%</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-matte">${formatNum(demBySize[i])}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-bold text-goldDark">${formatNum(buyBySize[i])}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-semibold ${diffClass}">${diff >= 0 ? '+' : ''}${formatNum(diff)}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums font-medium text-matte">${formatMXN(mxnBySize[i])}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // EVENTOS DE INTERFAZ
+    // =========================================================================
+    const btnEditorLock = document.getElementById('btn-editor-lock');
+    if (btnEditorLock) {
+      btnEditorLock.addEventListener('click', () => {
+        if (isEditorMode) {
+          isEditorMode = false;
+          applyEditorLock();
+        } else {
+          const pin = prompt('Ingresa la clave de editor para modificar el OTB y registrar compras:');
+          if (pin === EDITOR_PIN) {
+            isEditorMode = true;
+            applyEditorLock();
+          } else if (pin !== null) {
+            if (fxStatus) fxStatus.textContent = 'Clave incorrecta (solo lectura)';
+          }
+        }
+      });
+    }
+
+    // Selector de moneda vista (MXN / EUR / USD)
+    document.querySelectorAll('.curr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        viewCurrency = btn.dataset.curr;
+        document.querySelectorAll('.curr-btn').forEach(b => {
+          b.classList.remove('active', 'bg-gold', 'text-matte', 'font-bold');
+          b.classList.add('text-gray-300', 'font-semibold');
+        });
+        btn.classList.add('active', 'bg-gold', 'text-matte', 'font-bold');
+        btn.classList.remove('text-gray-300', 'font-semibold');
+        updateAll();
+      });
+    });
+
+    // Inputs manuales de Tipo de Cambio (USD/MXN y EUR/MXN)
+    const fxUsdInput = document.getElementById('fx-usd');
+    const fxEurInput = document.getElementById('fx-eur');
+    const fxStatus = document.getElementById('fx-status');
+
+    if (fxUsdInput) {
+      fxUsdInput.addEventListener('input', () => {
+        const val = parseFloat(fxUsdInput.value);
+        if (val > 0) {
+          fxRates.USD = val;
+          if (fxStatus) fxStatus.textContent = 'TC manual actualizado';
+          updateAll();
+        }
+      });
+    }
+
+    if (fxEurInput) {
+      fxEurInput.addEventListener('input', () => {
+        const val = parseFloat(fxEurInput.value);
+        if (val > 0) {
+          fxRates.EUR = val;
+          if (fxStatus) fxStatus.textContent = 'TC manual actualizado';
+          updateAll();
+        }
+      });
+    }
+
+    // Botón para consultar el Tipo de Cambio del día vía API pública
+    const btnFetchFx = document.getElementById('btn-fetch-fx');
+    if (btnFetchFx) {
+      btnFetchFx.addEventListener('click', async () => {
+        if (fxStatus) fxStatus.textContent = 'Consultando TC...';
+        try {
+          const [resUsd, resEur] = await Promise.all([
+            fetch('https://open.er-api.com/v6/latest/USD'),
+            fetch('https://open.er-api.com/v6/latest/EUR')
+          ]);
+          const dataUsd = await resUsd.json();
+          const dataEur = await resEur.json();
+          if (dataUsd?.rates?.MXN) {
+            fxRates.USD = Number(dataUsd.rates.MXN.toFixed(2));
+            if (fxUsdInput) fxUsdInput.value = fxRates.USD.toFixed(2);
+          }
+          if (dataEur?.rates?.MXN) {
+            fxRates.EUR = Number(dataEur.rates.MXN.toFixed(2));
+            if (fxEurInput) fxEurInput.value = fxRates.EUR.toFixed(2);
+          }
+          if (fxStatus) fxStatus.textContent = 'TC en línea actualizado';
+          updateAll();
+        } catch (err) {
+          if (fxStatus) fxStatus.textContent = 'Sin conexión (usa TC manual)';
+        }
+      });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-gray-600');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-gray-600');
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const targetPanel = document.getElementById(target);
+        if (targetPanel) targetPanel.classList.remove('hidden');
+
+        setTimeout(() => Object.values(charts).forEach(ch => ch && ch.resize()), 60);
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!isEditorMode) return;
+        const preset = PRESETS[btn.dataset.preset];
+        if (!preset) return;
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('bg-white', 'text-matte');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('bg-white', 'text-matte');
+
+        Object.keys(preset).forEach(id => {
+          growthState[id] = preset[id];
+          document.getElementById(`slider-${id}`).value = preset[id];
+          document.getElementById(`val-${id}`).textContent = `${preset[id] >= 0 ? '+' : ''}${preset[id].toFixed(1)}%`;
+        });
+        updateAll();
+      });
+    });
+
+    // Toggles de unidades y modos
+    document.querySelectorAll('.pie-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pieUnit = btn.dataset.pieUnit;
+        document.querySelectorAll('.pie-unit-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-600'); });
+        btn.classList.add('active'); btn.classList.remove('text-gray-600');
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('.flow-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        flowMode = btn.dataset.flowMode;
+        document.querySelectorAll('.flow-mode-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-600'); });
+        btn.classList.add('active'); btn.classList.remove('text-gray-600');
+        const { brandResults, consolidated } = calculateOTB();
+        renderTab2(brandResults, consolidated);
+      });
+    });
+
+    document.querySelectorAll('.stack-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stackUnit = btn.dataset.stackUnit;
+        document.querySelectorAll('.stack-unit-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-600'); });
+        btn.classList.add('active'); btn.classList.remove('text-gray-600');
+        const { brandResults, consolidated } = calculateOTB();
+        renderTab2(brandResults, consolidated);
+      });
+    });
+
+    document.querySelectorAll('.subcat-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        subcatUnit = btn.dataset.subcatUnit;
+        document.querySelectorAll('.subcat-unit-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-600'); });
+        btn.classList.add('active'); btn.classList.remove('text-gray-600');
+        const { brandResults } = calculateOTB();
+        renderTab3Subcategories(brandResults);
+      });
+    });
+
+    document.querySelectorAll('.store-unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        storeUnit = btn.dataset.storeUnit;
+        document.querySelectorAll('.store-unit-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-gray-600'); });
+        btn.classList.add('active'); btn.classList.remove('text-gray-600');
+        const { brandResults } = calculateOTB();
+        renderTab4Stores(brandResults);
+      });
+    });
+
+    // Selects de filtros
+    ['flow-brand-select'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => {
+          const { brandResults, consolidated } = calculateOTB();
+          renderTab2(brandResults, consolidated);
+        });
+      }
+    });
+
+    const subcatFilterEl = document.getElementById('subcat-brand-filter');
+    if (subcatFilterEl) {
+      subcatFilterEl.addEventListener('change', () => {
+        const { brandResults } = calculateOTB();
+        renderTab3Subcategories(brandResults);
+      });
+    }
+
+    const storeFilterEl = document.getElementById('store-brand-filter');
+    if (storeFilterEl) {
+      storeFilterEl.addEventListener('change', () => {
+        const { brandResults } = calculateOTB();
+        renderTab4Stores(brandResults);
+      });
+    }
+
+    ['size-brand-filter', 'size-dept-filter', 'size-subcat-filter'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('change', () => {
+          const { brandResults } = calculateOTB();
+          renderTab5Sizes(brandResults);
+        });
+      }
+    });
+
+    // Eventos del Control de Compras
+    document.getElementById('purchase-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isEditorMode) return;
+      registeredPurchases.push({
+        brand: document.getElementById('pf-brand').value,
+        month: document.getElementById('pf-month').value,
+        subcat: document.getElementById('pf-subcat').value,
+        store: document.getElementById('pf-store').value,
+        currency: document.getElementById('pf-curr').value,
+        amount: parseFloat(document.getElementById('pf-amount').value) || 0,
+        units: parseInt(document.getElementById('pf-units').value, 10) || 0
+      });
+      savePurchases();
+      e.target.reset();
+      updateAll();
+    });
+
+    document.getElementById('btn-clear-purchases').addEventListener('click', () => {
+      if (!isEditorMode) return;
+      if (registeredPurchases.length === 0) return;
+      registeredPurchases = [];
+      savePurchases();
+      updateAll();
+    });
+
+    // Descargar plantilla CSV
+    document.getElementById('btn-dl-template').addEventListener('click', () => {
+      const csv = [
+        'MARCA,MES,SUBCATEGORIA,TIENDA,MONEDA,MONTO,PIEZAS',
+        'ON-RUNNING,Ene,TENIS,LO FTW PUNTA NORTE,USD,15000,140',
+        'GUCCI,Mar,BOLSAS,LO PUNTA NORTE,EUR,42000,45'
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'plantilla_compras_otb_2027.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Cargar CSV
+    document.getElementById('csv-upload').addEventListener('change', e => {
+      if (!isEditorMode) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',').map(c => c.trim());
+          if (cols.length >= 7) {
+            registeredPurchases.push({
+              brand: cols[0].toUpperCase(),
+              month: cols[1],
+              subcat: cols[2].toUpperCase(),
+              store: cols[3].toUpperCase(),
+              currency: cols[4].toUpperCase(),
+              amount: parseFloat(cols[5]) || 0,
+              units: parseInt(cols[6], 10) || 0
+            });
+          }
+        }
+        savePurchases();
+        updateAll();
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSliders();
+      updateAll();
+      applyEditorLock();
+    });
+  </script>
+</body>
+</html>
